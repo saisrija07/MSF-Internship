@@ -54,7 +54,7 @@ const driver_deliveries = ref(0);
 const getTotalDeliveries = async () => {
   loadingTotalDel.value = true;
   const response = await apiClient.get('/app-stats');
-  total_deliveries.value = response.data['total_deliveries'];
+  total_deliveries.value = response.data['total_delivered'];
   loadingTotalDel.value = false;
 };
 
