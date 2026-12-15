@@ -70,7 +70,7 @@ const drop = ref('');
 const desc = ref('');
 const phone = ref('');
 
-const emit = defineEmits(['cancel']);
+const emit = defineEmits(['cancel', 'created']);
 const { addNotification } = useNotifications();
 
 const createDelivery = async () => {
@@ -84,6 +84,7 @@ const createDelivery = async () => {
   try {
     await apiClient.post('/deliveries/', data);
     addNotification('Delivery created successfully!');
+    emit('created');
     emit('cancel');
 
   } catch (err) {
