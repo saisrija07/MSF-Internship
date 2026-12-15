@@ -17,7 +17,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://quick-deliver-lite.onrender.com',
+        target: process.env.VITE_API_TARGET || 'https://quick-deliver-lite.onrender.com',
         changeOrigin: true,
         secure: false,
         // rewrite: path => path.replace(/^\/api/, '') // Optional: strip "/api" prefix
