@@ -9,7 +9,7 @@
       <template #subheading>Total Deliveries</template>
       <template #description>
         <span>
-          We have completed <strong class=" text-lg">{{ totalDel }}</strong> deliveries
+          We have completed <strong class=" text-lg">{{ totalDelivered }}</strong> deliveries
         </span>
     </template>
     </StatsCard>
@@ -61,6 +61,7 @@ import StatsLoading from '@/components/UI/Loading/StatsLoading.vue';
 const loading = ref(false);
 
 const totalDel = ref(0);
+const totalDelivered = ref(0);
 const totalPending = ref(0);
 const totalAcc = ref(0);
 const totalTrans = ref(0);
@@ -69,6 +70,7 @@ const getDeliveries = async () => {
   loading.value = true;
   const response = await apiClient.get('/app-stats');
   totalDel.value = response.data['total_deliveries'];
+  totalDelivered.value = response.data['total_delivered'];
   totalPending.value = response.data['total_pending'];
   totalAcc.value = response.data['total_accepted'];
   totalTrans.value = response.data['total_in_transit'];
