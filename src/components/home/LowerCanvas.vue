@@ -4,38 +4,40 @@
       Our Delivery in Motion
     </h2>
 
-    <div class="grid grid-cols-2 grid-rows-4 gap-4">
-      <div class="row-span-4 rounded-xl shadow h-[410px]">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <!-- App screenshots: shown whole (no cropping or stretching) on a dark backdrop -->
+      <figure class="h-[28rem] overflow-hidden rounded-xl bg-gray-900 shadow">
         <img
-          :src="role === 'customer' ? '/src/assets/static/C_1.png' : '/src/assets/static/D_1.png'"
-          alt="App Screenshot 1"
-          class="w-full h-full"
+          :src="role === 'agent' ? '/src/assets/static/D_1.png' : '/src/assets/static/C_1.png'"
+          alt="App screenshot 1"
+          class="h-full w-full object-contain"
         />
-      </div>
+      </figure>
 
-      <div class="col-start-2 row-span-2 rounded-lg shadow h-[200px]">
+      <figure class="h-[28rem] overflow-hidden rounded-xl bg-gray-900 shadow">
         <img
-          :src="role === 'customer' ? '/src/assets/static/C_2.png' : '/src/assets/static/D_2.png'"
-          alt="App Screenshot 2"
-          class="w-full h-full"
+          :src="role === 'agent' ? '/src/assets/static/D_2.png' : '/src/assets/static/C_2.png'"
+          alt="App screenshot 2"
+          class="h-full w-full object-contain"
         />
-      </div>
+      </figure>
 
-      <div class="col-start-2 row-span-2 row-start-3 rounded-lg shadow h-[200px]">
+      <!-- Photos: keep their proportions and crop the edges a little to fill the frame -->
+      <figure class="aspect-[5/4] overflow-hidden rounded-xl shadow">
         <img
           src="/src/assets/static/img_1.png"
-          alt="AI Delivery 1"
-          class="w-full h-full"
+          alt="Delivery agent handing over a parcel"
+          class="h-full w-full object-cover"
         />
-      </div>
+      </figure>
 
-      <div class="col-span-2 row-start-5 rounded-lg shadow h-[300px]">
+      <figure class="aspect-[5/4] overflow-hidden rounded-xl shadow">
         <img
           src="/src/assets/static/img_2.png"
-          alt="AI Delivery 2"
-          class="w-full h-full"
+          alt="Parcel delivery in progress"
+          class="h-full w-full object-cover"
         />
-      </div>
+      </figure>
     </div>
   </MultiCard>
 </template>
@@ -43,5 +45,4 @@
 <script setup>
 import MultiCard from '@/components/UI/MultiCard.vue';
 const role = localStorage.getItem('role');
-
 </script>
