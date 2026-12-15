@@ -53,7 +53,7 @@
 
   <div v-if="showing" class="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
     <div class="relative w-full h-full overflow-auto flex justify-center items-start pt-16">
-      <CreateDelivery @cancel="closeForm"/>
+      <CreateDelivery @cancel="closeForm" @created="showAll"/>
     </div>
   </div>
 
