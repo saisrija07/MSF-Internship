@@ -21,6 +21,11 @@
           </ButtonComp>
 
       </form>
+
+      <p class="mt-6 text-sm text-center opacity-70">
+        Demo accounts (password <strong>1234</strong>):<br>
+        <strong>test@test.com</strong> as a customer, <strong>testagent@test.com</strong> as a delivery agent
+      </p>
     </MultiCard>
   </div>
 </template>
